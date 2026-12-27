@@ -5,7 +5,7 @@
 <meta name="description" content="הדמיה: מצגת לדוגמה, לא קמפיין שהוזמן">
 <meta property="og:title" content="The Sound of Marriott">
 <meta property="og:description" content="הדמיה: מצגת לדוגמה, לא קמפיין שהוזמן">
-<meta property="og:image" content="https://idobartal.github.io/takeover/media/hero.jpg">
+<meta property="og:image" content="https://idobartal.github.io/takeover/media/open.jpg">
 <meta property="og:url" content="https://idobartal.github.io/takeover/">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Karantina:wght@700&family=Playpen+Sans+Hebrew:wght@700&family=Jost:wght@300&display=swap">
 <style>
@@ -55,7 +55,7 @@ footer{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <header class="bar"><svg class="m" viewBox="0 0 1600 702" role="img" aria-label="Marriott International"><g fill="#fff" font-family="Helvetica Neue,Heebo,Arial,sans-serif" font-weight="500"><text x="40" y="344" font-size="398" textLength="1500" lengthAdjust="spacingAndGlyphs">Marriott</text><text x="48" y="630" font-size="258" textLength="1484" lengthAdjust="spacingAndGlyphs">International</text></g></svg><span class="x">×</span><span class="lock" dir="ltr"><img src="media/lock_s.png" alt="Bonamaze take over"><span class="by">by Bartal</span></span><nav aria-label="פרקים"><a href="#idea">הרעיון</a><a href="#remote">השלט</a><a href="#breath">נשימה אחת</a><a href="#hunger">רעב</a><a href="#play">מנגנים</a><a href="#next">ההמשך</a></nav></header>
-<section class="hero" id="open"><video src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video><div class="in"><h1>The Sound of Marriott</h1><p>ישיבת הצגת הסרטים. שלושה סרטים שבהם המלון מנגן.</p><div class="row2"><a class="pill" href="#idea">מתחילים</a><button class="pill o" id="full">מסך מלא</button><p class="spec">הדמיה: מצגת לדוגמה, לא קמפיין שהוזמן</p></div></div></section>
+<section class="hero" id="open"><video src="media/open.mp4" poster="media/open.jpg" autoplay muted loop playsinline aria-hidden="true"></video><div class="in"><h1>The Sound of Marriott</h1><p>ישיבת הצגת הסרטים. שלושה סרטים שבהם המלון מנגן.</p><div class="row2"><a class="pill" href="#idea">מתחילים</a><button class="pill o" id="full">מסך מלא</button><p class="spec">הדמיה: מצגת לדוגמה, לא קמפיין שהוזמן</p></div></div></section>
 <div class="clip"><div class="tape">המלונות של מריוט, האוזניים של בונמזה. מגבירים את הרמקולים ומתחילים.</div></div>
 <section class="band" id="idea"><div class="in idea"><h2>כל מלון כבר מנגן. צריך רק להקשיב.</h2><p>קרח שנופל לכוס, סכין על קרש, מעלית שנפתחת, גל שנשבר ליד המיטה. יחד לקחנו את הרגעים שאורחים לוקחים איתם הביתה, והפכנו אותם לתופים. הביט בא מתוך התמונה, והאורח שומע את המלון עוד לפני שהגיע.</p></div></section>
 <main id="films"></main>
@@ -70,7 +70,8 @@ $('#films').innerHTML=T.map((t,i)=>`<section class="band film ${i%2?'':'dark'}" 
 <div class="wrap"><div class="vid"><video id="v${i}" playsinline preload="metadata" poster="media/p${i+1}.jpg" src="media/s${i+1}.mp4"></video><button class="play" id="b${i}" aria-label="ניגון ${t.n}"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="#1c1c1c"/></svg></button></div></div>
 <div><canvas id="c${i}" role="img" aria-label="מפת הקאטים והעוצמה של ${t.n}"></canvas><div class="chips" id="h${i}"></div></div><div class="seq" id="s${i}"></div></div></section>`).join('');
 const vids=T.map((_,i)=>$('#v'+i)),hero=$('.hero video');
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){hero.removeAttribute('autoplay');hero.pause()}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let seen=true;const idle=()=>{calm||!seen||vids.some(v=>!v.paused)?hero.pause():hero.play().catch(()=>{})};
+if(calm)hero.removeAttribute('autoplay');new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting;idle()}).observe(hero);vids.forEach(v=>['play','pause','ended'].forEach(n=>v.addEventListener(n,idle)));
 vids.forEach((v,i)=>{$('#b'+i).onclick=()=>v.play().catch(()=>{});
 v.onplay=()=>{v.controls=true;v.parentNode.classList.add('on');vids.forEach(o=>o!==v&&o.pause())};v.onended=()=>{v.controls=false;v.parentNode.classList.remove('on')}});
 fetch('films.json').then(r=>r.json()).then(D=>D.forEach((d,i)=>{const v=vids[i],c=$('#c'+i),x=c.getContext('2d'),dark=i%2==0,s=$('#s'+i);
